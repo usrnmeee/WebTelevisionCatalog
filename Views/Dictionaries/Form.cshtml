@@ -1,0 +1,101 @@
+
+@model TelevisionCatalog.Web.ViewModels.DictionaryFormViewModel
+
+@{
+    bool isEdit = Model.Id > 0;
+
+    ViewData["Title"] = isEdit
+        ? "Редактирование справочника"
+        : "Добавление записи";
+
+    string formAction = isEdit ? "Edit" : "Create";
+}
+
+<div class="mb-4">
+    <h1 class="fw-bold">
+        @(isEdit ? "Редактирование записи" : "Добавление записи")
+    </h1>
+    <p class="text-secondary mb-0">
+        @Model.Title
+    </p>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body p-4">
+
+        <form asp-controller="Dictionaries"
+              asp-action="@formAction"
+              method="post">
+
+            <input type="hidden" asp-for="Id" />
+            <input type="hidden" asp-for="Type" />
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger mb-3"></div>
+
+            @if (Model.Type == "resolutions")
+            {
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label asp-for="Width" class="form-label">
+                            Ширина
+                        </label>
+
+                        <input asp-for="Width" type="number"
+                               class="form-control"
+                               placeholder="Например, 1920" />
+
+                        <span asp-validation-for="Width"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Height" class="form-label">
+                            Высота
+                        </label>
+
+                        <input asp-for="Height" type="number"
+                               class="form-control"
+                               placeholder="Например, 1080" />
+
+                        <span asp-validation-for="Height"
+                              class="text-danger"></span>
+                    </div>
+
+                </div>
+            }
+            else
+            {
+                <div>
+                    <label asp-for="Name" class="form-label">
+                        Название
+                    </label>
+
+                    <input asp-for="Name" class="form-control"
+                           placeholder="Введите название" />
+
+                    <span asp-validation-for="Name"
+                          class="text-danger"></span>
+                </div>
+            }
+
+            <div class="d-flex gap-2 mt-4">
+
+                <button type="submit" class="btn btn-primary">
+                    @(isEdit ? "Сохранить изменения" : "Добавить")
+                </button>
+
+                <a asp-controller="Dictionaries"
+                   asp-action="List"
+                   asp-route-type="@Model.Type"
+                   class="btn btn-outline-secondary">
+                    Отмена
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+</div>

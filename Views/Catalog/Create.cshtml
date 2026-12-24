@@ -1,0 +1,140 @@
+
+@model TelevisionCatalog.Web.ViewModels.TelevisionFormViewModel
+@{
+    bool isEdit = Model.Id > 0;
+
+    ViewData["Title"] = isEdit
+        ? "Редактирование телевизора"
+        : "Добавление телевизора";
+}
+
+<div class="mb-4">
+    <h1 class="fw-bold">Добавление телевизора</h1>
+    <p class="text-secondary mb-0">
+        Заполни характеристики нового телевизора.
+    </p>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body p-4">
+
+        <form asp-controller="Catalog"
+              asp-action="@(isEdit ? "Edit" : "Create")"
+              method="post">
+
+            <input type="hidden" asp-for="Id" />
+            
+            
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger mb-3"></div>
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <label asp-for="ManufacturerId" class="form-label">
+                        Производитель
+                    </label>
+                    <select asp-for="ManufacturerId"
+                            asp-items="Model.Manufacturers"
+                            class="form-select">
+                        <option value="">Выберите производителя</option>
+                    </select>
+                    <span asp-validation-for="ManufacturerId"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="Model" class="form-label">
+                        Модель
+                    </label>
+                    <input asp-for="Model" class="form-control"
+                           placeholder="Например, Samsung UE55..." />
+                    <span asp-validation-for="Model"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="TechnologyId" class="form-label">
+                        Технология экрана
+                    </label>
+                    <select asp-for="TechnologyId"
+                            asp-items="Model.Technologies"
+                            class="form-select">
+                        <option value="">Выберите технологию</option>
+                    </select>
+                    <span asp-validation-for="TechnologyId"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="ResolutionId" class="form-label">
+                        Разрешение
+                    </label>
+                    <select asp-for="ResolutionId"
+                            asp-items="Model.Resolutions"
+                            class="form-select">
+                        <option value="">Выберите разрешение</option>
+                    </select>
+                    <span asp-validation-for="ResolutionId"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="OperatingSystemId" class="form-label">
+                        Операционная система
+                    </label>
+                    <select asp-for="OperatingSystemId"
+                            asp-items="Model.OperatingSystems"
+                            class="form-select">
+                        <option value="">Выберите операционную систему</option>
+                    </select>
+                    <span asp-validation-for="OperatingSystemId"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="Diagonal" class="form-label">
+                        Диагональ (дюймы)
+                    </label>
+                    <input asp-for="Diagonal" type="number" step="0.1"
+                           class="form-control" />
+                    <span asp-validation-for="Diagonal"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="Price" class="form-label">
+                        Цена
+                    </label>
+                    <input asp-for="Price" type="number" step="0.01"
+                           class="form-control" />
+                    <span asp-validation-for="Price"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="ProductionYear" class="form-label">
+                        Год выпуска
+                    </label>
+                    <input asp-for="ProductionYear" type="number"
+                           class="form-control" />
+                    <span asp-validation-for="ProductionYear"
+                          class="text-danger"></span>
+                </div>
+
+            </div>
+
+            <div class="d-flex gap-2 mt-4">
+                <button type="submit" class="btn btn-primary">
+                    @(isEdit ? "Сохранить изменения" : "Добавить телевизор")
+                </button>
+
+                <a asp-controller="Catalog" asp-action="Index"
+                   class="btn btn-outline-secondary">
+                    Отмена
+                </a>
+            </div>
+
+        </form>
+    </div>
+</div>

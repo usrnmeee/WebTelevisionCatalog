@@ -1,0 +1,371 @@
+
+@model TelevisionCatalog.Web.ViewModels.TelevisionFilterViewModel
+
+@{
+    ViewData["Title"] = "Каталог телевизоров";
+
+    var firstItem = Model.TotalItems == 0
+        ? 0
+        : (Model.PageNumber - 1) * Model.PageSize + 1;
+
+    var lastItem = Math.Min(
+        Model.PageNumber * Model.PageSize,
+        Model.TotalItems);
+
+    var startPage = Math.Max(1, Model.PageNumber - 2);
+    var endPage = Math.Min(Model.TotalPages, Model.PageNumber + 2);
+
+    // Формируем параметры ссылок, чтобы сохранять фильтры
+    var routeValues = new Dictionary<string, string>
+    {
+        ["PageSize"] = Model.PageSize.ToString()
+    };
+    
+    routeValues["SortBy"] = Model.SortBy;
+    routeValues["SortOrder"] = Model.SortOrder;
+
+    if (!string.IsNullOrWhiteSpace(Model.Search))
+        routeValues["Search"] = Model.Search;
+
+    if (Model.TechnologyId.HasValue)
+        routeValues["TechnologyId"] = Model.TechnologyId.Value.ToString();
+
+    if (Model.OperatingSystemId.HasValue)
+        routeValues["OperatingSystemId"] = Model.OperatingSystemId.Value.ToString();
+
+    if (Model.MinDiagonal.HasValue)
+        routeValues["MinDiagonal"] = Model.MinDiagonal.Value.ToString(
+            System.Globalization.CultureInfo.InvariantCulture);
+
+    if (Model.MaxDiagonal.HasValue)
+        routeValues["MaxDiagonal"] = Model.MaxDiagonal.Value.ToString(
+            System.Globalization.CultureInfo.InvariantCulture);
+
+    if (Model.MinPrice.HasValue)
+        routeValues["MinPrice"] = Model.MinPrice.Value.ToString(
+            System.Globalization.CultureInfo.InvariantCulture);
+
+    if (Model.MaxPrice.HasValue)
+        routeValues["MaxPrice"] = Model.MaxPrice.Value.ToString(
+            System.Globalization.CultureInfo.InvariantCulture);
+
+    if (Model.MinProductionYear.HasValue)
+        routeValues["MinProductionYear"] = Model.MinProductionYear.Value.ToString();
+
+    if (Model.MaxProductionYear.HasValue)
+        routeValues["MaxProductionYear"] = Model.MaxProductionYear.Value.ToString();
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="fw-bold">Каталог телевизоров</h1>
+        <p class="text-secondary mb-0">
+            Найдено телевизоров: @Model.TotalItems
+        </p>
+    </div>
+
+    <a asp-controller="Catalog" asp-action="Create"
+       class="btn btn-primary">
+        + Добавить телевизор
+    </a>
+</div>
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show">
+        @TempData["SuccessMessage"]
+
+        <button type="button" class="btn-close"
+                data-bs-dismiss="alert"></button>
+    </div>
+}
+<form method="get" asp-controller="Catalog" asp-action="Index"
+      class="card shadow-sm mb-4">
+    <div class="card-body">
+        <div class="row g-3">
+
+            <div class="col-md-4">
+                <label asp-for="Search" class="form-label">
+                    Производитель или модель
+                </label>
+                <input asp-for="Search" class="form-control"
+                       placeholder="Например, Samsung" />
+            </div>
+
+            <div class="col-md-4">
+                <label asp-for="TechnologyId" class="form-label">
+                    Технология экрана
+                </label>
+                <select asp-for="TechnologyId"
+                        asp-items="Model.Technologies"
+                        class="form-select">
+                    <option value="">Все технологии</option>
+                </select>
+            </div>
+
+            <div class="col-md-4">
+                <label asp-for="OperatingSystemId" class="form-label">
+                    Операционная система
+                </label>
+                <select asp-for="OperatingSystemId"
+                        asp-items="Model.OperatingSystems"
+                        class="form-select">
+                    <option value="">Все системы</option>
+                </select>
+            </div>
+
+            <div class="col-md-3">
+                <label asp-for="MinDiagonal" class="form-label">
+                    Диагональ от
+                </label>
+                <input asp-for="MinDiagonal" type="number" step="0.1"
+                       class="form-control" />
+            </div>
+
+            <div class="col-md-3">
+                <label asp-for="MaxDiagonal" class="form-label">
+                    Диагональ до
+                </label>
+                <input asp-for="MaxDiagonal" type="number" step="0.1"
+                       class="form-control" />
+            </div>
+
+            <div class="col-md-3">
+                <label asp-for="MinPrice" class="form-label">
+                    Цена от
+                </label>
+                <input asp-for="MinPrice" type="number" step="0.01"
+                       class="form-control" />
+            </div>
+
+            <div class="col-md-3">
+                <label asp-for="MaxPrice" class="form-label">
+                    Цена до
+                </label>
+                <input asp-for="MaxPrice" type="number" step="0.01"
+                       class="form-control" />
+            </div>
+
+            <div class="col-md-2">
+                <label asp-for="MinProductionYear" class="form-label">
+                    Год от
+                </label>
+                <input asp-for="MinProductionYear" type="number"
+                       class="form-control" />
+            </div>
+
+            <div class="col-md-2">
+                <label asp-for="MaxProductionYear" class="form-label">
+                    Год до
+                </label>
+                <input asp-for="MaxProductionYear" type="number"
+                       class="form-control" />
+            </div>
+
+            <div class="col-md-2">
+                <label asp-for="PageSize" class="form-label">
+                    Записей на странице
+                </label>
+                <select asp-for="PageSize" class="form-select">
+                    <option value="10">10</option>
+                    <option value="20">20</option>
+                    <option value="50">50</option>
+                </select>
+            </div>
+            
+            <div class="col-md-3">
+                <label asp-for="SortBy" class="form-label">
+                    Сортировать по
+                </label>
+
+                <select asp-for="SortBy" class="form-select">
+                    <option value="id">ID</option>
+                    <option value="manufacturer">Производителю</option>
+                    <option value="price">Цене</option>
+                    <option value="diagonal">Диагонали</option>
+                    <option value="year">Году выпуска</option>
+                    <option value="resolution">Разрешению</option>
+                </select>
+            </div>
+
+            <div class="col-md-3">
+                <label asp-for="SortOrder" class="form-label">
+                    Направление
+                </label>
+
+                <select asp-for="SortOrder" class="form-select">
+                    <option value="asc">По возрастанию</option>
+                    <option value="desc">По убыванию</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div class="d-flex gap-2 mt-3">
+            <button type="submit" class="btn btn-primary">
+                Применить фильтры
+            </button>
+
+            <a asp-controller="Catalog" asp-action="Index"
+               class="btn btn-outline-secondary">
+                Сбросить
+            </a>
+        </div>
+    </div>
+</form>
+
+<div class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>ID</th>
+                    <th>Производитель</th>
+                    <th>Модель</th>
+                    <th>Технология</th>
+                    <th>Разрешение</th>
+                    <th>ОС</th>
+                    <th>Диагональ</th>
+                    <th>Цена</th>
+                    <th>Год выпуска</th>
+                    <th class="text-end">Действия</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Televisions.Count == 0)
+                {
+                    <tr>
+                        <td colspan="9"
+                            class="text-center text-secondary py-4">
+                            Телевизоры не найдены.
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var tv in Model.Televisions)
+                    {
+                        <tr>
+                            <td>@tv.Id</td>
+                            <td>@tv.Manufacturer</td>
+                            <td class="fw-semibold">@tv.Model</td>
+                            <td>@tv.Technology</td>
+                            <td>@tv.ResolutionWidth × @tv.ResolutionHeight</td>
+                            <td>@tv.OperatingSystem</td>
+                            <td>@tv.Diagonal.ToString("0.##")"</td>
+                            <td>@tv.Price.ToString("N2")</td>
+                            <td>@tv.ProductionYear</td>
+                            <td class="text-end">
+                                <div class="d-inline-flex gap-2">
+
+                                    <a asp-controller="Catalog"
+                                       asp-action="Edit"
+                                       asp-route-id="@tv.Id"
+                                       class="btn btn-sm btn-outline-primary">
+                                        Изменить
+                                    </a>
+
+                                    <form asp-controller="Catalog"
+                                          asp-action="Delete"
+                                          method="post"
+                                          onsubmit="return confirm('Удалить этот телевизор?');">
+
+                                        <input type="hidden" name="id" value="@tv.Id" />
+
+                                        <button type="submit"
+                                                class="btn btn-sm btn-outline-danger">
+                                            Удалить
+                                        </button>
+                                    </form>
+
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@if (Model.TotalItems > 0)
+{
+    <div class="d-flex flex-wrap justify-content-between
+                align-items-center mt-3 gap-3">
+
+        <div class="text-secondary">
+            Показано @firstItem–@lastItem из @Model.TotalItems
+        </div>
+
+        @if (Model.TotalPages > 1)
+        {
+            <nav aria-label="Навигация по страницам">
+                <ul class="pagination mb-0">
+
+                    @* Предыдущая страница *@
+                    @if (Model.PageNumber > 1)
+                    {
+                        <li class="page-item">
+                            <a class="page-link"
+                               asp-controller="Catalog"
+                               asp-action="Index"
+                               asp-all-route-data="@routeValues"
+                               asp-route-PageNumber="@(Model.PageNumber - 1)">
+                                Назад
+                            </a>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="page-item disabled">
+                            <span class="page-link">Назад</span>
+                        </li>
+                    }
+
+                    @* Номера страниц *@
+                    @for (int pageNumber = startPage;
+                         pageNumber <= endPage;
+                         pageNumber++)
+                    {
+                        <li class="page-item @(pageNumber == Model.PageNumber ? "active" : "")">
+                            @if (pageNumber == Model.PageNumber)
+                            {
+                                <span class="page-link">@pageNumber</span>
+                            }
+                            else
+                            {
+                                <a class="page-link"
+                                   asp-controller="Catalog"
+                                   asp-action="Index"
+                                   asp-all-route-data="@routeValues"
+                                   asp-route-PageNumber="@pageNumber">
+                                    @pageNumber
+                                </a>
+                            }
+                        </li>
+                    }
+
+                    @* Следующая страница *@
+                    @if (Model.PageNumber < Model.TotalPages)
+                    {
+                        <li class="page-item">
+                            <a class="page-link"
+                               asp-controller="Catalog"
+                               asp-action="Index"
+                               asp-all-route-data="@routeValues"
+                               asp-route-PageNumber="@(Model.PageNumber + 1)">
+                                Далее
+                            </a>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="page-item disabled">
+                            <span class="page-link">Далее</span>
+                        </li>
+                    }
+
+                </ul>
+            </nav>
+        }
+    </div>
+}

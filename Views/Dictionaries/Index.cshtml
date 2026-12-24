@@ -1,0 +1,79 @@
+
+@{
+    ViewData["Title"] = "Справочники";
+}
+
+<div class="mb-4">
+    <h1 class="fw-bold">Справочники</h1>
+    <p class="text-secondary mb-0">
+        Управление данными, используемыми в каталоге телевизоров.
+    </p>
+</div>
+
+<div class="row g-3">
+
+    <div class="col-md-6 col-lg-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="card-title">Производители</h5>
+                <p class="card-text text-secondary">
+                    Samsung, LG, Sony и другие производители.
+                </p>
+                <a asp-controller="Dictionaries" asp-action="List"
+                   asp-route-type="manufacturers"
+                   class="btn btn-outline-primary">
+                    Открыть
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="card-title">Технологии экранов</h5>
+                <p class="card-text text-secondary">
+                    OLED, LED, QLED и другие технологии.
+                </p>
+                <a asp-controller="Dictionaries" asp-action="List"
+                   asp-route-type="technologies"
+                   class="btn btn-outline-primary">
+                    Открыть
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="card-title">Разрешения</h5>
+                <p class="card-text text-secondary">
+                    Разрешения экранов телевизоров.
+                </p>
+                <a asp-controller="Dictionaries" asp-action="List"
+                   asp-route-type="resolutions"
+                   class="btn btn-outline-primary">
+                    Открыть
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="card-title">Операционные системы</h5>
+                <p class="card-text text-secondary">
+                    Android TV, Google TV, Tizen и другие.
+                </p>
+                <a asp-controller="Dictionaries" asp-action="List"
+                   asp-route-type="operating-systems"
+                   class="btn btn-outline-primary">
+                    Открыть
+                </a>
+            </div>
+        </div>
+    </div>
+
+</div>
