@@ -1,0 +1,15 @@
+
+**/bin/
+**/obj/
+
+.git/
+.idea/
+.vscode/
+.vs/
+
+**/*.user
+**/*.suo
+**/*.pfx
+
+.env
+.env.*
